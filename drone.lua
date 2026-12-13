@@ -25,6 +25,12 @@ function signal(dx,dy,dz)
     setX(ix);setY(iy);setZ(iz)
 end
 
+function invert(i)
+    local temp = 15-math.absi)
+    if (i<0) then temp = -temp end
+    return temp
+end
+
 function setDir(i, posdir, negdir)
     if (i>0) then
         redstone.setAnalogOutput(negdir,0)
