@@ -81,7 +81,7 @@ function pathfind(tx,ty,tz)
 end
 
 function distance(x,y,z,tx,ty,tz)
-    return tx-x,ty-y,ty-z
+    return tx-x,ty-y,tz-z
 end
     
 gui()
