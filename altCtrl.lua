@@ -45,14 +45,14 @@ while true do
     else
         print("Mode: Redstone Control")
     end
-    local id, message = rednet.receive(":)")
-    handler(id, table.unpack(message))
     if control and targetY then
         lockControl()
         toHeight(targetY)
     else
         releaseControl()
     end
+    local id, message = rednet.receive(":)")
+    handler(id, table.unpack(message))
 end
 end
 
