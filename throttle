@@ -28,17 +28,25 @@ sLookup = {
 [keys.pageUp] = 10,
 [keys.pageDown] = -10,
 [keys.enter] = 100,
+[keys.numPadEnter] = 100,
 [keys.backspace] = -100,
+[keys.numPadDecimal] = -100,
+[keys.zero] = 0,
+[keys.numPad0] = 0,
+[keys.space] = 0
 }
 
 function main()
 while true do
     term.clear()
     term.setCursorPos(1,1)
-    local s = getSpeedFast()
+    local s = getSpeed()
     print(s)
     local e, key = os.pullEvent("key")
     setSpeed(s+sLookup[key])
+    if (sLookup[key] == 0) then
+    setSpeed(0)
+    end
     end
 end
 
