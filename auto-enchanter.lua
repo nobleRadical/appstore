@@ -55,17 +55,31 @@ for _,_ in pairs(ench) do len_ench = len_ench + 1 end
 
 item_depot = peripheral.wrap(item_depot_name)
 
+function convMonitor()
+    monitor = peripheral.find("monitor", 
+    function(p)
+    local x,y = p.getSize()
+    return x>20
+    end
+    )
+    if monitor then
+        term.redirect(monitor)
+    end
+end
+
 function CLI()
     while true do
     ::start::
+        os.startTimer(1)
         print("Auto-Enchanter v1")
-        kasutils.colorPrint("nobleRadical\n", colors.gray)
+        ks.colorPrint("nobleRadical\n", colors.gray)
     ::mainmenu::
-        local item = item_depot.getItemDetail(1)
+        item = item_depot.getItemDetail(1)
         if not item then
             print("No item found.\nPut an item on the depot to get started!")
+            os.pullEvent("timer")
         else
-            local ench_on_item = {}
+            ench_on_item = {}
             for i,_ in pairs(ench) do
                 ench_on_item[i]=false
             end
@@ -75,25 +89,133 @@ function CLI()
             else
                 print("Item: "..item.displayName)
                 for i,v in pairs(item.enchantments) do
-                    kasutils.colorPrint(v.displayName, colors.cyan)
+                    ks.colorPrint(v.displayName, colors.cyan)
                     if ench_on_item[i]==false then ench_on_item[i]==true end
                 end
             end
     ::options::
-            ks.mouse_fchoice{{"[ADD] Enchantments", add}, {"[STRIP] All Enchantments", strip}}
+            local _,ySize = term.getSize()
+            term.setCursorPos(1,ySize)
+            ks.colorWrite("[ADD]", colors.yellow)
+            term.write(" Enchantments")
+    ::react::
+            repeat
+                local e = os.pullEvent()
+                if ks.is_in(e, {"mouse_click","monitor_touch"}) then
+                    pick()
+                end
+            until e=="timer"
         end
     end
 end
 
-function add()
-    term.clear()
-    term.setCursorPos(1,1)
+function pick()
     local total = len_ench
     local _, perPage = term.getSize()
+    perPage = perPage-1
     local pages = math.ceil(total/perPage)
     local pageNum = 1
-    
 
+    local displayBuffer = {}
+    local index = 1
+    for i,v in pairs(ench_on_item) do
+        displayBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
+        index = index + 1
+    end
+    while true do
+    ::drawloop:: --(pageNum, displayBuffer)
+        term.clear()
+        term.setCursorPos(1,1)
+        local start = perPage*pageNum - perPage + 1
+        --body
+        for i=start,start+perPage-1,1 do
+            if displayBuffer[i][2]==0 then
+                ks.colorPrint(displayBuffer[i], colors.lightGray)
+            elseif displayBuffer[i][2]==1 then
+                local oldB = term.getBackgroundColor()
+                term.setBackgroundColor(colors.gray)
+                term.clearLine()
+                ks.colorPrint(displayBuffer[i], colors.white)
+                term.setBackgroundColor(oldB)
+            elseif displayBuffer[i][2]==2 then
+                local oldB = term.getBackgroundColor()
+                term.setBackgroundColor(colors.green)
+                term.clearLine()
+                ks.colorPrint(displayBuffer[i], colors.white)
+                term.setBackgroundColor(oldB)
+            end
+        end
+        --footer
+        term.setCursorPos(1,perPage+1)
+        ks.colorWrite("[<-] [->] [ADD] [BACK]", colors.gold)
+        ::react::
+        local e,x,y
+        repeat
+            e,_,x,y = os.pullEvent()
+        until ks.is_in(e, {"mouse_click","monitor_touch"})
+        if y < perPage+1 then
+            local i = y+start-1
+            if displayBuffer[i][2]==0 then
+                displayBuffer[i][2]==2
+            elseif displayBuffer[i][2]==2 then
+                displayBuffer[i][2]==0
+            end
+        else
+            if ks.between(1,x,4) then
+                pageNum = math.max(pageNum-1,1)
+            elseif ks.between(6,x,9) then
+                pageNum = math.min(pageNum+1,pages)
+            elseif ks.between(11,x,15) then
+        ::add::
+                local enchToAdd = {}
+                local existingEnch = {}
+                for _,v in ipairs(displayBuffer) do
+                    if v[2]==2 then
+                        table.insert(enchToAdd,v[1])
+                    end
+                    if v[2]==1 then
+                        table.insert(existingEnch,v[1])
+                    end
+                end
+                add(existingEnch, enchToAdd)
+            elseif ks.between(17,x,22) then
+                return
+            end
+        end
+    end
+end
 
+function add(existingEnch, enchToAdd)
+    item = item_depot.getItemDetail(1)
+    term.clear()
+    term.setCursorPos(1,1)
+    print(">"+item.displayName)
+    for i,v in ipairs(existingEnch) do
+        sleep(0.1)
+        ks.colorPrint(v, colors.green)
+    end
 
+    for i,v in ipairs(enchToAdd) do
+        local sx,sy = term.getCursorPos()
+        ks.colorWrite(v, colors.yellow)
+
+        peripheral.call(ench[v], "pullItems", item_depot_name, 1)
+        sleep(5)
+        peripheral.call(ench[v], "pushItems", item_depot_name, 1)
+
+        item = item_depot.getItemDetail(1)
+        term.clearLine()
+        term.setCursorPos(sx,sy)
+        local hasNewEnch = false
+        for _,e in pairs(item.enchantments or {}) do
+            if e.displayName==v then
+                hasNewEnch = true
+            end
+        end
+        if hasNewEnch then
+            ks.colorWrite(v, colors.green)
+        else
+            ks.colorWrite(v, colors.red)
+        end
+    end
 end
