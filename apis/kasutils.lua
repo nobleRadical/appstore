@@ -3,19 +3,25 @@
 
 -- colorPrint - a utility function that should be
 -- part of the standard library. (nobleRadical)
-function colorPrint(text, color)
+function colorPrint(text, color, bgColor)
+    local oldBgColor = term.getBackgroundColor()
     local oldColor = term.getTextColor()
     term.setTextColor(color)
+    if bgColor then term.setBackgroundColor(bgColor) end
 print(text)
     term.setTextColor(oldColor)
+    term.setBackgroundColor(oldColor)
 end
     
 --colorWrite - colorPrint's cousin.
-function colorWrite(text, color)
+function colorWrite(text, color, bgColor)
+    local oldBgColor = term.getBackgroundColor()
     local oldColor = term.getTextColor()
     term.setTextColor(color)
+    if bgColor then term.setBackgroundColor(bgColor) end
 write(text)
     term.setTextColor(oldColor)
+    term.setBackgroundColor(oldColor)
 end
     
 --internal function
