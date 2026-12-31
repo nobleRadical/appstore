@@ -1,4 +1,4 @@
---kasutils v1.10
+--kasutils v1.20
 --by nobleRadical
 
 -- colorPrint - a utility function that should be
@@ -59,6 +59,47 @@ function choice(choices)
 return input
 end
 
+--internal function
+local function _fredraw(choices, cursor, startPoint)
+    local drawPoint = startPoint
+    for k, v in ipairs(choices) do
+        term.setCursorPos(1, drawPoint)
+        local char = (cursor == k) and ">" or " "
+        term.write(char..v[1])
+        drawPoint = drawPoint + 1
+    end
+end
+
+--provides the user a list of values to choose from, and runs a function based on that choice.
+--choiceTable = { {string, function}, ... }
+--returns whatever is returned from the called function.
+function fchoice(choiceTable)
+    local _, startPoint = term.getCursorPos()
+    local cursor = 1
+    local input = nil
+    for k, v in ipairs(choiceTable) do
+        print(" "..v[1])
+    end
+    repeat
+        _fredraw(choiceTable, cursor, startPoint)
+        local _, key = os.pullEvent("key")
+        if key == keys.up then
+            cursor = cursor - 1
+            if cursor < 1 then
+                cursor = #choiceTable
+            end
+        elseif key == keys.down then
+            cursor = cursor + 1
+            if cursor > #choiceTable then
+                cursor = 1
+            end
+        elseif key == keys.enter then
+            input = choiceTable[cursor]
+        end
+    until input
+return input[2]()
+end
+
 -- returns string of path
 function fileread(path)
     if fs.exists(path) then
@@ -84,8 +125,50 @@ function pause(message) -- defaults to [press any key]
     term.setCursorPos(tX,tY)
 end
 
-function mouse_fchoices(choiceTable)
-    
+--provides the user a list of values to choose from by clicking, and runs a function based on that choice.
+--choiceTable = { {string, function}, ... }
+--monitor - optional monitor peripheral to read touch events from. If nil, defaults to mouse_click events.
+--returns whatever is returned from the called function.
+function mouse_fchoice(choiceTable, monitor)
+    local oldTerm = term.current()
+    if monitor then
+        term.redirect(monitor)
+    end
+    local _, startPoint = term.getCursorPos()
+    local cursor = 1
+    local input = nil
+    for k, v in ipairs(choiceTable) do
+        print(" "..v[1])
+    end
+    repeat
+        for k, v in ipairs(choices) do
+            term.setCursorPos(1, startPoint+(k-1))
+            term.write(v[1])
+        end
+        local tx, ty
+        if monitor then
+            local name
+            repeat
+            _, name, tx, ty = os.pullEvent("monitor_touch")
+            until name==peripheral.getName(monitor)
+        else
+            _, _, tx, ty = os.pullEvent("mouse_click")
+        end
+        local index = (ty-startPoint)+1
+        if index > 0 and index <= #choiceTable then
+            input = choiceTable[index]
+    until input
+    term.redirect(oldTerm)
+return input[2]()
 end
 
-return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fileread = fileread, filewrite = filewrite, pause = pause}
+function is_in(target, list)
+    for _, v in ipairs(list) do
+        if v == target then
+            return true
+        end
+    end
+    return false
+end
+
+return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fchoice=fchoice, fileread = fileread, filewrite = filewrite, pause = pause, is_in=is_in, mouse_fchoice=mouse_fchoice}
