@@ -84,4 +84,8 @@ function pause(message) -- defaults to [press any key]
     term.setCursorPos(tX,tY)
 end
 
+function mouse_fchoices(choiceTable)
+    
+end
+
 return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fileread = fileread, filewrite = filewrite, pause = pause}
