@@ -177,4 +177,9 @@ function is_in(target, list)
     return false
 end
 
-return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fchoice=fchoice, fileread = fileread, filewrite = filewrite, pause = pause, is_in=is_in, mouse_fchoice=mouse_fchoice}
+--inclusive.
+function between(low, mid, high)
+    return low <= mid and mid <= high
+end
+
+return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fchoice=fchoice, fileread = fileread, filewrite = filewrite, pause = pause, is_in=is_in, mouse_fchoice=mouse_fchoice, between=between}
