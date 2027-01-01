@@ -85,12 +85,12 @@ function CLI()
             end
 
             if not item.enchantments then
-                print("Item: %s\nNo Enchantments.":format(item.displayName))
+                print(string.format("Item: %s\nNo Enchantments.", item.displayName))
             else
                 print("Item: "..item.displayName)
                 for i,v in pairs(item.enchantments) do
                     ks.colorPrint(v.displayName, colors.cyan)
-                    if ench_on_item[i]==false then ench_on_item[i]==true end
+                    if ench_on_item[i]==false then ench_on_item[i]=true end
                 end
             end
     ::options::
@@ -156,9 +156,9 @@ function pick()
         if y < perPage+1 then
             local i = y+start-1
             if displayBuffer[i][2]==0 then
-                displayBuffer[i][2]==2
+                displayBuffer[i][2]=2
             elseif displayBuffer[i][2]==2 then
-                displayBuffer[i][2]==0
+                displayBuffer[i][2]=0
             end
         else
             if ks.between(1,x,4) then
