@@ -10,7 +10,7 @@ function colorPrint(text, color, bgColor)
     if bgColor then term.setBackgroundColor(bgColor) end
 print(text)
     term.setTextColor(oldColor)
-    term.setBackgroundColor(oldColor)
+    term.setBackgroundColor(oldBgColor)
 end
     
 --colorWrite - colorPrint's cousin.
@@ -21,7 +21,7 @@ function colorWrite(text, color, bgColor)
     if bgColor then term.setBackgroundColor(bgColor) end
 write(text)
     term.setTextColor(oldColor)
-    term.setBackgroundColor(oldColor)
+    term.setBackgroundColor(oldBgColor)
 end
     
 --internal function
