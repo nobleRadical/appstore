@@ -61,12 +61,7 @@ for _,_ in pairs(ench) do len_ench = len_ench + 1 end
 item_depot = peripheral.wrap(item_depot_name)
 
 function convMonitor()
-    monitor = peripheral.find("monitor", 
-    function(p)
-    local x,y = p.getSize()
-    return x>20
-    end
-    )
+    monitor = peripheral.find("monitor")
     if monitor then
         term.redirect(monitor)
     end
@@ -231,7 +226,8 @@ function add(existingEnch, enchToAdd)
             print("")
         end
     end
+    print"Done!"
+    sleep(1)
 end
-
-convMonitor()
+if arg[1]=="monitor" then convMonitor() end
 CLI()
