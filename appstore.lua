@@ -62,9 +62,11 @@ function download(name)
         printError(reason)
         return
     end
+    print("Downloaded.")
     local f = fs.open(filename, "w")
     f.write(filetext)
     f.close()
+    print("Saved as "..filename)
 end
 
 main()
