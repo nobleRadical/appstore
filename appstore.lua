@@ -3,7 +3,7 @@
 
 -- gets a file from the remote repository.
 function getFile(path)
-    local RQ, reason = http.get("https://raw.githubusercontent.com/nobleRadical/appstore/main/" .. path)
+    local RQ, reason = http.get("https://raw.githubusercontent.com/nobleRadical/appstore/refs/heads/main/" .. path)
     if RQ then
         return RQ.readAll()
     else
