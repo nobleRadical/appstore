@@ -2,14 +2,14 @@ ks = require "kasutils"
 
 item_depot_name = ""
 ench = {
-    ["Curse of Binding I"]="",
-    ["Curse of Vanishing I"]="",
+    ["Curse of Binding"]="",
+    ["Curse of Vanishing"]="",
     ["Wind Burst III"]="",
-    ["Channeling I"]="",
+    ["Channeling"]="",
     ["Frost Walker II"]="",
     ["Riptide III"]="",
     ["Soul Speed III"]="",
-    ["Aqua Affinity I"]="",
+    ["Aqua Affinity"]="",
     ["Bane of Arthropods V"]="",
     ["Blast Protection IV"]="",
     ["Breach IV"]="",
@@ -19,17 +19,17 @@ ench = {
     ["Feather Falling IV"]="",
     ["Fire Aspect II"]="",
     ["Fire Protection IV"]="",
-    ["Flame I"]="",
+    ["Flame"]="",
     ["Fortune III"]="",
     ["Impaling V"]="",
-    ["Infinity I"]="",
+    ["Infinity"]="",
     ["Knockback II"]="",
     ["Looting III"]="",
     ["Loyalty III"]="",
     ["Luck of the Sea III"]="",
     ["Lure III"]="",
-    ["Mending I"]="",
-    ["Multishot I"]="",
+    ["Mending"]="",
+    ["Multishot"]="",
     ["Piercing IV"]="",
     ["Power V"]="",
     ["Projectile Protection IV"]="",
@@ -38,7 +38,7 @@ ench = {
     ["Quick Charge III"]="",
     ["Respiration III"]="",
     ["Sharpness V"]="",
-    ["Silk Touch I"]="",
+    ["Silk Touch"]="",
     ["Smite V"]="",
     ["Sweeping Edge III"]="",
     ["Swift Sneak III"]="",
@@ -48,7 +48,7 @@ ench = {
     ["Hell Strider II"]="",
     ["Potato Recovery III"]="",
     ["Backstabbing III"]="",
-    ["Barbed I"]="",
+    ["Barbed"]="",
 }
 len_ench = 0
 for _,_ in pairs(ench) do len_ench = len_ench + 1 end
@@ -90,7 +90,7 @@ function CLI()
                 print("Item: "..item.displayName)
                 for i,v in pairs(item.enchantments) do
                     ks.colorPrint(v.displayName, colors.cyan)
-                    if ench_on_item[i]==false then ench_on_item[i]=true end
+                    if ench_on_item[v.displayName]==false then ench_on_item[v.displayName]=true end
                 end
             end
     ::options::
@@ -110,6 +110,7 @@ function CLI()
 end
 
 function pick()
+    ::paginate::
     local total = len_ench
     local _, perPage = term.getSize()
     perPage = perPage-1
@@ -129,25 +130,26 @@ function pick()
         local start = perPage*pageNum - perPage + 1
         --body
         for i=start,start+perPage-1,1 do
+            if not displayBuffer[i] then break end
             if displayBuffer[i][2]==0 then
-                ks.colorPrint(displayBuffer[i], colors.lightGray)
+                ks.colorPrint(displayBuffer[i][1], colors.lightGray)
             elseif displayBuffer[i][2]==1 then
                 local oldB = term.getBackgroundColor()
                 term.setBackgroundColor(colors.gray)
                 term.clearLine()
-                ks.colorPrint(displayBuffer[i], colors.white)
+                ks.colorPrint(displayBuffer[i][1], colors.white)
                 term.setBackgroundColor(oldB)
             elseif displayBuffer[i][2]==2 then
                 local oldB = term.getBackgroundColor()
                 term.setBackgroundColor(colors.green)
                 term.clearLine()
-                ks.colorPrint(displayBuffer[i], colors.white)
+                ks.colorPrint(displayBuffer[i][1], colors.white)
                 term.setBackgroundColor(oldB)
             end
         end
         --footer
         term.setCursorPos(1,perPage+1)
-        ks.colorWrite("[<-] [->] [ADD] [BACK]", colors.gold)
+        ks.colorWrite("[<-] [->] [ADD] [BACK]", colors.yellow)
         ::react::
         local e,x,y
         repeat
@@ -189,7 +191,7 @@ function add(existingEnch, enchToAdd)
     item = item_depot.getItemDetail(1)
     term.clear()
     term.setCursorPos(1,1)
-    print(">"+item.displayName)
+    print(">"..item.displayName)
     for i,v in ipairs(existingEnch) do
         sleep(0.1)
         ks.colorPrint(v, colors.green)
