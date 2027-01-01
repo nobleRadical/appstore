@@ -2,7 +2,7 @@
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
-appstore install kasutils to install.]])
+appstore kasutils to install.]])
 kasutils = require "apis.kasutils"
 
 

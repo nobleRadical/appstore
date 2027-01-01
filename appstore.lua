@@ -1,5 +1,6 @@
 --appstore v2.0
 --by nobleRadical
+
 -- gets a file from the remote repository.
 function getFile(path)
     local RQ, reason = http.get("https://raw.githubusercontent.com/nobleRadical/appstore/main/" .. path)

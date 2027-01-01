@@ -1,3 +1,6 @@
+--drone v1.0
+--by nobleRadical
+
 radar = peripheral.find("create_radar:plane_radar")
 
 function setX(i) setDir(i, "front", "back") end

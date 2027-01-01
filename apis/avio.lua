@@ -1,6 +1,9 @@
---constants - change if ship changes
-grav = 1413.5 --The force of gravity on the ship
-sea = 63 --The sea level of  this dimension
+--avio v0.9
+--by nobleRadical
+
+--required constants - set these before using API
+grav = nil --The force of gravity on the ship
+sea = 63 --The sea level of this dimension (defaults to overworld sea level)
 
 hot1 = peripheral.find("hot_air_burner")
 hot = {peripheral.find("hot_air_burner")}

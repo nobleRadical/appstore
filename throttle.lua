@@ -1,3 +1,6 @@
+--throttle v1.0
+--by nobleRadical
+
 rps = {peripheral.find("Create_RotationSpeedController")}
 
 

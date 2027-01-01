@@ -1,13 +1,22 @@
-require "avio"
+--angleLock v0.9
+--by nobleRadical
+--attach a redstone link to the computer. When powered by redstone, 
+--will take over turn controls and make sure the ship stays on heading.
 
-local active = redstone.getInput("top")
-left = peripheral.wrap("ship_analog_transmission_2")
-right = peripheral.wrap("ship_analog_transmission_0")
+assert(fs.exists("apis/avio.lua") and fs.exists("apis/kasutils.lua"), [[Requires avio and kasutils. If you have appstore, use
+appstore avio and appstore kasutils to install.]])
+require "apis.avio"
+ks = require "apis.kasutils"
+
+ctrlSide = nil
+active = false
+left = nil
+right = nil
 
 
 function switch()
     os.pullEvent("redstone")
-    active=redstone.getInput("top")
+    active=redstone.getInput(ctrlSide)
 end
 
 function angleLock()
@@ -59,7 +68,36 @@ function moddiff(a1,a2)
     end
 end
 
+function getSettings()
+    local ret = textutils.unserialize(ks.fileread"angleLock.config")
+    if not ret then
+        print("First-time setup: ")
+        print("What side is the redstone link on?")
+        ctrlSide = ks.choice{"up", "down", "left", "right", "front", "back"}
+        print("What is the peripheral name of the analog transmission controlling the left-turn propulsion?")
+        print("(If you don't know what this is, contact your local computercraft technician. (or nobleRadical.))")
+        left_name = input()
+        print("What is the peripheral name of the analog transmission controlling the right-turn propulsion?")
+        right_name = input()
+        
+        
+
+        ks.filewrite("angleLock.config", textutils.serialize{
+            ctrlSide=ctrlSide,
+            left_name=left_name,
+            right_name=right_name
+        })
+    end
+    ctrlSide = ret.ctrlSide
+    left_name = ret.left_name
+    right_name = ret.right_name
+    left = peripheral.wrap(left_name)
+    right = peripheral.wrap(right_name)
+end
+
 function main()
+    getSettings()
+    active = redstone.getInput(ctrlSide)
 while true do
     parallel.waitForAny(switch,angleLock)
 end

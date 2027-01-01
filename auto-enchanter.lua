@@ -1,4 +1,9 @@
-ks = require "kasutils"
+--auto-enchanter v0.9
+--by nobleRadical
+
+assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
+appstore kasutils to install.]])
+ks = require "apis.kasutils"
 
 item_depot_name = ""
 ench = {
