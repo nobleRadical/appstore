@@ -203,7 +203,7 @@ function add(existingEnch, enchToAdd)
 
     for i,v in ipairs(enchToAdd) do
         local sx,sy = term.getCursorPos()
-        ks.colorWrite(v, colors.yellow)
+        ks.colorWrite(v.."...", colors.orange)
 
         peripheral.call(ench[v], "pullItems", item_depot_name, 1)
         sleep(5)
@@ -219,9 +219,9 @@ function add(existingEnch, enchToAdd)
             end
         end
         if hasNewEnch then
-            ks.colorPrint(v, colors.green)
+            ks.colorPrint(v.."...V", colors.green)
         else
-            ks.colorWrite(v, colors.red)
+            ks.colorWrite(v.."...X", colors.red)
             --diagnose the issue
             print("")
         end
