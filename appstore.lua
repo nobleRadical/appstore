@@ -11,8 +11,9 @@ function getFile(path)
 end
 
 function usage()
-    printError[[Usage: appstore <program>
-    appstore list]]
+printError[[Usage: 
+appstore <program>
+appstore list]]
 end
 
 function main()
