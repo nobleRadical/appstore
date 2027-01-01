@@ -163,6 +163,7 @@ function mouse_fchoice(choiceTable, monitor)
         local index = (ty-startPoint)+1
         if index > 0 and index <= #choiceTable then
             input = choiceTable[index]
+        end
     until input
     term.redirect(oldTerm)
 return input[2]()
