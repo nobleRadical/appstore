@@ -65,3 +65,5 @@ function download(name)
     f.write(filetext)
     f.close()
 end
+
+main()
