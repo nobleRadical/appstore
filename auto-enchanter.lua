@@ -76,6 +76,8 @@ function CLI()
     while true do
     ::start::
         os.startTimer(1)
+        term.clear()
+        term.setCursorPos(1,1)
         print("Auto-Enchanter v1")
         ks.colorPrint("nobleRadical\n", colors.gray)
     ::mainmenu::
@@ -108,6 +110,7 @@ function CLI()
                 local e = os.pullEvent()
                 if ks.is_in(e, {"mouse_click","monitor_touch"}) then
                     pick()
+                    break
                 end
             until e=="timer"
         end
@@ -220,9 +223,14 @@ function add(existingEnch, enchToAdd)
             end
         end
         if hasNewEnch then
-            ks.colorWrite(v, colors.green)
+            ks.colorPrint(v, colors.green)
         else
             ks.colorWrite(v, colors.red)
+            --diagnose the issue
+            print("")
         end
     end
 end
+
+convMonitor()
+CLI()
