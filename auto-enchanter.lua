@@ -227,7 +227,7 @@ function add(existingEnch, enchToAdd)
         end
     end
     print"Done!"
-    sleep(1)
+    sleep(0.5)
 end
 if arg[1]=="monitor" then convMonitor() end
 CLI()
