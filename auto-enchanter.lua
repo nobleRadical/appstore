@@ -188,6 +188,7 @@ function pick()
                     end
                 end
                 add(existingEnch, enchToAdd)
+                return
             elseif ks.between(17,x,22) then
                 return
             end
