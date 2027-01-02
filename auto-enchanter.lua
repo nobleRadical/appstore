@@ -1,13 +1,12 @@
---auto-tool-enchanter v0.9
+--auto-tool-enchanter v1.0
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
 appstore kasutils to install.]])
 ks = require "apis.kasutils"
 
-print("input depot peripheral name:")
-item_depot_name = ks.fileread("auto-enchanter.config") or read()
-ks.filewrite("auto-enchanter.config", item_depot_name)
+-- A mapping of enchantments to the peripheral name of an inventory.
+-- When the inventory receives an item, it should remove it, enchant it, and place it back.
 ench = {
     ["Curse of Binding"]="",
     ["Curse of Vanishing"]="",
@@ -58,6 +57,12 @@ ench = {
     ["Barbed II"]="",
     ["Execution III"]="",
 }
+
+print("input depot peripheral name:")
+item_depot_name = ks.fileread("auto-enchanter.config") or read()
+ks.filewrite("auto-enchanter.config", item_depot_name)
+
+
 len_ench = 0
 for _,_ in pairs(ench) do len_ench = len_ench + 1 end
 
@@ -129,7 +134,7 @@ function pick()
     local linebuffer = {}
     local index = 1
     for i,v in pairs(ench_on_item) do
-        if ench[i]=="" then
+        if not ench[i]=="" then
             linebuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
             index = index + 1
         end
@@ -248,6 +253,9 @@ function add(existingEnch, enchToAdd)
 
         peripheral.call(ench[v], "pullItems", item_depot_name, 1)
         sleep(5)
+        while not next(peripheral.call(ench[v], "list")) do
+            sleep(1)
+        end
         peripheral.call(ench[v], "pushItems", item_depot_name, 1)
 
         item = item_depot.getItemDetail(1)
