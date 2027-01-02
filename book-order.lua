@@ -1,4 +1,4 @@
---book-order v0.93
+--book-order v0.95
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -213,6 +213,9 @@ function order()
                         end
                     end
                     add(enchList)
+                    for i,v in pairs(linebuffer) do
+                        v[2]=0
+                    end
                 end
             end
         end
