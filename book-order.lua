@@ -1,4 +1,4 @@
---book-order v0.96
+--book-order v0.98
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -190,7 +190,7 @@ function order()
                         v[2]=0
                     end
                 elseif ks.between(5,x,11) then
-            ::add::
+            ::checkadd::
                     local numBooks, garbage = checkInv(input)
                     if numBooks<totalBooks then
                         local message = totalBooks.." books needed."
@@ -206,11 +206,11 @@ function order()
                         sleep(1)
                         goto filter
                     end
-                    
+            ::add::
                     local enchList = {}
                     for _,v in ipairs(linebuffer) do
                         for i=1,v[2],1 do
-                            table.insert(enchList, v[1])
+                            table.insert(enchList, v)
                         end
                     end
                     add(enchList)
@@ -227,24 +227,27 @@ function add(ench)
     term.clear()
     term.setCursorPos(1,1)
     print("Enchanting books...")
+    local maxQuantity = 1
     for i,v in ipairs(ench) do
-        ks.colorPrint(v.."...", colors.orange)
-
-        peripheral.call(connections.ench[v], "pullItems", connections.input_name, next(input.list()) or 1, 1)
+        ks.colorPrint(v[1].."...", colors.orange)
+        maxQuantity = math.max(maxQuantity, v[2])
+        peripheral.call(connections.ench[v[1]], "pullItems", connections.input_name, next(input.list()) or 1, v[2])
     end
-    sleep(5)
+    sleep(5*maxQuantity)
     term.setCursorPos(1,2)
     for i,v in ipairs(ench) do
         term.clearLine()
-        if peripheral.call(connections.ench[v], "getItemDetail", 1).enchantments then
-            ks.colorWrite(v.."...V", colors.green)
+        if peripheral.call(connections.ench[v[1]], "getItemDetail", 1).enchantments then
+            ks.colorWrite(v[1].."...V", colors.green)
         else
-            ks.colorWrite(v.."...X", colors.red)
-            
+            ks.colorWrite(v[1].."...X", colors.red)
+        end
+        
+        ks.colorWrite(" (collect items)", colors.lightGray)
+        while peripheral.call(connections.ench[v], "pushItems", connections.input_name, 1)==0 do
+            sleep(1)
         end
         print("")
-
-        peripheral.call(connections.ench[v], "pushItems", connections.input_name, 1)
 
     end
     print"Done!"
