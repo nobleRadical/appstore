@@ -6,7 +6,8 @@ appstore kasutils to install.]])
 ks = require "apis.kasutils"
 
 print("input depot peripheral name:")
-item_depot_name = read()
+item_depot_name = ks.fileread("auto-enchanter.config") or read()
+ks.filewrite("auto-enchanter.config", item_depot_name)
 ench = {
     ["Curse of Binding"]="",
     ["Curse of Vanishing"]="",
