@@ -164,6 +164,11 @@ function order()
                 pageNum = math.max(pageNum-1,1)
             elseif k==keys.right then
                 pageNum = math.min(pageNum+1,pages)
+            else
+                local temp = keys.getName(k)
+                if #temp==1 then
+                    table.insert(readbuffer,temp)
+                end
             end
         else
             if y < ySize then
