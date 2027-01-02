@@ -141,7 +141,7 @@ function order()
                 term.clearLine()
                 ks.colorWrite(displaybuffer[i][1], colors.white)
                 ks.colorWrite(" "..tostring(displaybuffer[i][2]), colors.cyan)
-                term.setCursorPos(xSize-2, {term.getCursorPos}[2])
+                term.setCursorPos(xSize-2, {term.getCursorPos()}[2])
                 ks.colorWrite(" - ", colors.white, colors.lightGray)
                 term.setBackgroundColor(oldB)
             end
