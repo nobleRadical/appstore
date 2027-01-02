@@ -166,7 +166,25 @@ function order()
             elseif k==keys.right then
                 pageNum = math.min(pageNum+1,pages)
             elseif ks.is_in(k,{keys.enter, keys.numPadEnter}) then
-                goto add
+                local numBooks, garbage = checkInv(input)
+                if numBooks<totalBooks then
+                    term.setCursorPos(20,ySize)
+                    ks.colorWrite(totalBooks.." books needed.", colors.red)
+                    goto react
+                end
+                if garbage then
+                    term.setCursorPos(20,ySize)
+                    ks.colorWrite("garbage in input", colors.red)
+                    goto react
+                end
+                
+                local enchList = {}
+                for _,v in ipairs(linebuffer) do
+                    for i=1,v[2],1 do
+                        table.insert(enchList, v[1])
+                    end
+                end
+                add(enchList)
             else
                 local temp = keys.getName(k)
                 if #temp==1 then
