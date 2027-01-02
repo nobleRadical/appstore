@@ -1,4 +1,4 @@
---book-order v0.92
+--book-order v0.93
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -226,7 +226,7 @@ function add(ench)
     for i,v in ipairs(ench) do
         ks.colorPrint(v.."...", colors.orange)
 
-        peripheral.call(connections.ench[v], "pullItems", connections.input_name, next(input.list()), 1)
+        peripheral.call(connections.ench[v], "pullItems", connections.input_name, next(input.list()) or 1, 1)
     end
     sleep(5)
     term.setCursorPos(1,2)
