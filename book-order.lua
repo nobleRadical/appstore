@@ -1,4 +1,4 @@
---book-order v0.8
+--book-order v0.9
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -99,6 +99,7 @@ function order()
     for i,v in pairs(connections.ench) do
         table.insert(linebuffer,{i, 0})
     end
+    table.sort(linebuffer, function(a,b) return a[1]<b[1] end)
 
     while true do
         ::filter::
