@@ -67,7 +67,7 @@ connections = {
 if fs.exists("book-order.config") then
     connections = textutils.unserialise(ks.fileread("book-order.config"))
 end
-if not peripheral.hasType(input_name, "inventory") then
+if not peripheral.hasType(connections.input_name, "inventory") then
     printError("invalid input inventory")
     print("Enter input inventory peripheral name:")
     connections.input_name = read(nil,nil,cc.peripheral)
@@ -78,7 +78,7 @@ ks.filewrite("book-order.config", textutils.serialise(connections))
 len_ench = 0
 for _,_ in pairs(connections.ench) do len_ench = len_ench + 1 end
 
-input = peripheral.wrap(input_name)
+input = peripheral.wrap(connections.input_name)
 
 
 function convMonitor()
@@ -213,7 +213,7 @@ function add(ench)
     for i,v in ipairs(ench) do
         ks.colorPrint(v.."...", colors.orange)
 
-        peripheral.call(connections.ench[v], "pullItems", input_name, next(input.list()), 1)
+        peripheral.call(connections.ench[v], "pullItems", connections.input_name, next(input.list()), 1)
     end
     sleep(5)
     term.setCursorPos(1,1)
@@ -227,7 +227,7 @@ function add(ench)
         end
         print("")
 
-        peripheral.call(connections.ench[v], "pushItems", input_name, 1)
+        peripheral.call(connections.ench[v], "pushItems", connections.input_name, 1)
 
     end
     print"Done!"
