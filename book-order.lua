@@ -165,7 +165,7 @@ function order()
                 pageNum = math.max(pageNum-1,1)
             elseif k==keys.right then
                 pageNum = math.min(pageNum+1,pages)
-            elseif ks.is_in(k,{keys.enter, keys.numPadEnter})
+            elseif ks.is_in(k,{keys.enter, keys.numPadEnter}) then
                 goto add
             else
                 local temp = keys.getName(k)
