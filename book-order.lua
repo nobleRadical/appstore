@@ -1,4 +1,4 @@
---book-order v0
+--book-order v0.2
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -136,22 +136,18 @@ function order()
             if displaybuffer[i][2]==0 then
                 ks.colorPrint(displaybuffer[i][1], colors.lightGray)
             else
-                local oldB = term.getBackgroundColor()
-                term.setBackgroundColor(colors.green)
-                term.clearLine()
                 ks.colorWrite(displaybuffer[i][1], colors.white)
-                ks.colorWrite(" "..tostring(displaybuffer[i][2]), colors.cyan)
+                ks.colorWrite(" "..tostring(displaybuffer[i][2]), colors.green)
                 local _, temp = term.getCursorPos()
                 term.setCursorPos(xSize-2, temp)
                 ks.colorWrite(" - ", colors.white, colors.lightGray)
-                term.setBackgroundColor(oldB)
             end
         end
         --footer
         term.setCursorPos(1,ySize)
-        ks.colorWrite("[<-] [->] [ORDER]", colors.yellow)
+        ks.colorWrite("[<] [ORDER] [CLEAR] [>]", colors.yellow)
         if totalBooks > 0 then
-            write("  "..totalBooks.." book(s)")
+            write(" ("..totalBooks..")")
         end
         ::react::
         local e,k,x,y
@@ -197,25 +193,31 @@ function order()
                 if x < xSize-2 then
                     displaybuffer[i][2] = displaybuffer[i][2] + 1
                 else
-                    displaybuffer[i][2] = math.max(0,displaybuffer[i][2] + 1)
+                    displaybuffer[i][2] = math.max(0,displaybuffer[i][2] - 1)
                 end
             else
-                if ks.between(1,x,4) then
+                if ks.between(1,x,3) then
                     pageNum = math.max(pageNum-1,1)
-                elseif ks.between(6,x,9) then
+                elseif ks.between(21,x,23) then
                     pageNum = math.min(pageNum+1,pages)
-                elseif ks.between(11,x,17) then
+                elseif ks.between(13,x,19) then
+                    for i,v in pairs(linebuffer) do
+                        v[2]=0
+                    end
+                elseif ks.between(5,x,11) then
             ::add::
                     local numBooks, garbage = checkInv(input)
                     if numBooks<totalBooks then
-                        term.setCursorPos(20,ySize)
-                        ks.colorWrite(totalBooks.." books needed.", colors.red)
-                        goto react
+                        local message = totalBooks.." books needed."
+                        term.setCursorPos(xSize-#message,ySize)
+                        ks.colorWrite(message, colors.red)
+                        sleep(1)
                     end
                     if garbage then
-                        term.setCursorPos(20,ySize)
-                        ks.colorWrite("garbage in input", colors.red)
-                        goto react
+                        local message = "garbage in input"
+                        term.setCursorPos(xSize-#message,ySize)
+                        ks.colorWrite(message, colors.red)
+                        sleep(1)
                     end
                     
                     local enchList = {}
