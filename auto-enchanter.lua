@@ -119,27 +119,25 @@ function CLI()
 end
 
 function pick()
-
-    ::paginate::
-    local total = len_ench
-    local _, perPage = term.getSize()
-    perPage = perPage-1
-    local pages = math.ceil(total/perPage)
+    ::setup::
     local pageNum = 1
-
-    ::displaybuffer::
-    local displayBuffer = {}
-    local index = 1
-    for i,v in pairs(ench_on_item) do
-        displayBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
-        index = index + 1
-    end
-
-    ::readbuffer::
     local readbuffer = {}
-
-
+    
     while true do
+    ::paginate::
+        local total = len_ench
+        local _, ySize = term.getSize()
+        local perPage = ySize - 2
+        local pages = math.ceil(total/perPage)
+    
+    ::displaybuffer::
+        local displayBuffer = {}
+        local index = 1
+        for i,v in pairs(ench_on_item) do
+            displayBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
+            index = index + 1
+        end
+    
     ::draw:: --(pageNum, displayBuffer)
         term.clear()
         term.setCursorPos(1,1)
@@ -151,8 +149,8 @@ function pick()
         end
         --body
         term.setCursorPos(1,2)
-        local start = perPage*pageNum - perPage + 1
-        for i=start,start+perPage-1,1 do
+        local start = perPage*(pageNum-1) + 1
+        for i=start,start-1+perPage,1 do
             if not displayBuffer[i] then break end
             if displayBuffer[i][2]==0 then
                 ks.colorPrint(displayBuffer[i][1], colors.lightGray)
@@ -171,7 +169,7 @@ function pick()
             end
         end
         --footer
-        term.setCursorPos(1,perPage+1)
+        term.setCursorPos(1,ySize)
         ks.colorWrite("[<-] [->] [ADD] [BACK]", colors.yellow)
         ::react::
         local e,k,x,y
