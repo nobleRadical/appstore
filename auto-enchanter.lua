@@ -199,16 +199,11 @@ function pick()
                 end
             end
         else
-            write(x..","..y)
-            
             if y < ySize then
-                write(" line")
-                local i = y+start
+                local i = y+start-2
                 if displaybuffer[i][2]==0 then
                     displaybuffer[i][2]=2
-                    write(" up")
                 elseif displaybuffer[i][2]==2 then
-                    write(" down")
                     displaybuffer[i][2]=0
                 end
             else
@@ -234,7 +229,6 @@ function pick()
                     return
                 end
             end
-            sleep(1)
         end
     end
 end
