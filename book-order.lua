@@ -175,10 +175,12 @@ function order()
             if y==1 then
             elseif y < ySize then
                 local i = y+start-2
-                if x < xSize-2 then
-                    displaybuffer[i][2] = displaybuffer[i][2] + 1
-                else
-                    displaybuffer[i][2] = math.max(0,displaybuffer[i][2] - 1)
+                if displaybuffer[i] then
+                    if x < xSize-2 then
+                        displaybuffer[i][2] = displaybuffer[i][2] + 1
+                    else
+                        displaybuffer[i][2] = math.max(0,displaybuffer[i][2] - 1)
+                    end
                 end
             else
                 if ks.between(1,x,3) then
