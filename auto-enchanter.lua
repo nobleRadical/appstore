@@ -123,20 +123,31 @@ function pick()
     local pageNum = 1
     local readbuffer = {}
     local _, ySize = term.getSize()
-    
+
+    ::linebuffer::
+    local lineBuffer = {}
+    local index = 1
+    for i,v in pairs(ench_on_item) do
+        lineBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
+        index = index + 1
+    end
+
     while true do
+        local displayBuffer = {}
+    ::filter::
+        for i,v in ipairs(lineBuffer) do
+            if string.find( 
+                string.lower(v[1]), 
+                string.lower( table.concat(readBuffer,"") )
+            ) then
+                table.insert(displayBuffer, v)
+            end
+        end
+    
     ::paginate::
-        local total = len_ench
+        local total = #displayBuffer
         local perPage = ySize - 2
         local pages = math.ceil(total/perPage)
-    
-    ::displaybuffer::
-        local displayBuffer = {}
-        local index = 1
-        for i,v in pairs(ench_on_item) do
-            displayBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
-            index = index + 1
-        end
     
     ::draw:: --(pageNum, displayBuffer)
         term.clear()
