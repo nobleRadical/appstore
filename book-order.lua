@@ -244,7 +244,7 @@ function add(ench)
         end
         
         ks.colorWrite(" (collect items)", colors.lightGray)
-        while peripheral.call(connections.ench[v], "pushItems", connections.input_name, 1)==0 do
+        while peripheral.call(connections.ench[v[1]], "pushItems", connections.input_name, 1)==0 do
             sleep(1)
         end
         print("")
