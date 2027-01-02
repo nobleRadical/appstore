@@ -1,4 +1,4 @@
---book-order v0.98
+--book-order v0.99
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -237,7 +237,7 @@ function add(ench)
     term.setCursorPos(1,2)
     for i,v in ipairs(ench) do
         term.clearLine()
-        if peripheral.call(connections.ench[v[1]], "getItemDetail", 1).enchantments then
+        if peripheral.call(connections.ench[v[1]], "getItemDetail", next(peripheral.call(connections.ench[v[1]],"list") or {}) or 1).enchantments then
             ks.colorWrite(v[1].."...V", colors.green)
         else
             ks.colorWrite(v[1].."...X", colors.red)
