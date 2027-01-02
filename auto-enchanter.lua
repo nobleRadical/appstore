@@ -186,7 +186,8 @@ function pick()
                 end
             end
         else
-            write(x.","..y)
+            write(x..","..y)
+            sleep(1)
             if y < ySize then
                 local i = y+start
                 if displayBuffer[i][2]==0 then
