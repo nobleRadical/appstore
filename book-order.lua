@@ -97,7 +97,7 @@ function order()
     ::linebuffer::
     local linebuffer = {}
     for i,v in pairs(connections.ench) do
-        if connection.ench[i] and not connections.ench[i]=="" then
+        if connections.ench[i] and not connections.ench[i]=="" then
             table.insert(linebuffer,{i, 0})
         end
     end
