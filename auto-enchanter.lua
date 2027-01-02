@@ -186,8 +186,9 @@ function pick()
                 end
             end
         else
-            if y < perPage+1 then
-                local i = y+start-2
+            write(x.","..y)
+            if y < ySize then
+                local i = y+start
                 if displayBuffer[i][2]==0 then
                     displayBuffer[i][2]=2
                 elseif displayBuffer[i][2]==2 then
