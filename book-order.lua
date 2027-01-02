@@ -97,7 +97,7 @@ function order()
     ::linebuffer::
     local linebuffer = {}
     for i,v in pairs(connections.ench) do
-        if connections.ench[i] and not connections.ench[i]=="" then
+        if not connections.ench[i]=="" then
             table.insert(linebuffer,{i, 0})
         end
     end
@@ -161,6 +161,12 @@ function order()
         if e=="key" then
             if k==keys.backspace then
                 table.remove(readbuffer)
+            elseif k==keys.left then
+                pageNum = math.max(pageNum-1,1)
+            elseif k==keys.right then
+                pageNum = math.min(pageNum+1,pages)
+            elseif ks.is_in(k,{keys.enter, keys.numPadEnter})
+                goto add
             else
                 local temp = keys.getName(k)
                 if #temp==1 then
@@ -210,13 +216,14 @@ end
 function add(ench)
     term.clear()
     term.setCursorPos(1,1)
+    print("Enchanting books...")
     for i,v in ipairs(ench) do
         ks.colorPrint(v.."...", colors.orange)
 
         peripheral.call(connections.ench[v], "pullItems", connections.input_name, next(input.list()), 1)
     end
     sleep(5)
-    term.setCursorPos(1,1)
+    term.setCursorPos(1,2)
     for i,v in ipairs(ench) do
         term.clearLine()
         if peripheral.call(connections.ench[v], "getItemDetail", 1).enchantments then
