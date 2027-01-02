@@ -6,7 +6,7 @@ appstore kasutils to install.]])
 ks = require "apis.kasutils"
 
 print("input depot peripheral name:")
-item_depot_name = input()
+item_depot_name = read()
 ench = {
     ["Curse of Binding"]="",
     ["Curse of Vanishing"]="",
