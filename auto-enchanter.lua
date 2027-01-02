@@ -125,31 +125,33 @@ function pick()
     local _, ySize = term.getSize()
 
     ::linebuffer::
-    local lineBuffer = {}
+    local linebuffer = {}
     local index = 1
     for i,v in pairs(ench_on_item) do
-        lineBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
-        index = index + 1
+        if ench[i]=="" then
+            linebuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
+            index = index + 1
+        end
     end
 
     while true do
-        local displayBuffer = {}
+        local displaybuffer = {}
     ::filter::
-        for i,v in ipairs(lineBuffer) do
+        for i,v in ipairs(linebuffer) do
             if string.find( 
                 string.lower(v[1]), 
-                string.lower( table.concat(readBuffer,"") )
+                string.lower( table.concat(readbuffer,"") )
             ) then
-                table.insert(displayBuffer, v)
+                table.insert(displaybuffer, v)
             end
         end
     
     ::paginate::
-        local total = #displayBuffer
+        local total = #displaybuffer
         local perPage = ySize - 2
         local pages = math.ceil(total/perPage)
     
-    ::draw:: --(pageNum, displayBuffer)
+    ::draw:: --(pageNum, displaybuffer)
         term.clear()
         term.setCursorPos(1,1)
         --header
@@ -162,20 +164,20 @@ function pick()
         term.setCursorPos(1,2)
         local start = perPage*(pageNum-1) + 1
         for i=start,start-1+perPage,1 do
-            if not displayBuffer[i] then break end
-            if displayBuffer[i][2]==0 then
-                ks.colorPrint(displayBuffer[i][1], colors.lightGray)
-            elseif displayBuffer[i][2]==1 then
+            if not displaybuffer[i] then break end
+            if displaybuffer[i][2]==0 then
+                ks.colorPrint(displaybuffer[i][1], colors.lightGray)
+            elseif displaybuffer[i][2]==1 then
                 local oldB = term.getBackgroundColor()
                 term.setBackgroundColor(colors.gray)
                 term.clearLine()
-                ks.colorPrint(displayBuffer[i][1], colors.white)
+                ks.colorPrint(displaybuffer[i][1], colors.white)
                 term.setBackgroundColor(oldB)
-            elseif displayBuffer[i][2]==2 then
+            elseif displaybuffer[i][2]==2 then
                 local oldB = term.getBackgroundColor()
                 term.setBackgroundColor(colors.green)
                 term.clearLine()
-                ks.colorPrint(displayBuffer[i][1], colors.white)
+                ks.colorPrint(displaybuffer[i][1], colors.white)
                 term.setBackgroundColor(oldB)
             end
         end
@@ -202,12 +204,12 @@ function pick()
             if y < ySize then
                 write(" line")
                 local i = y+start
-                if displayBuffer[i][2]==0 then
-                    displayBuffer[i][2]=2
+                if displaybuffer[i][2]==0 then
+                    displaybuffer[i][2]=2
                     write(" up")
-                elseif displayBuffer[i][2]==2 then
+                elseif displaybuffer[i][2]==2 then
                     write(" down")
-                    displayBuffer[i][2]=0
+                    displaybuffer[i][2]=0
                 end
             else
                 if ks.between(1,x,4) then
@@ -218,7 +220,7 @@ function pick()
             ::add::
                     local enchToAdd = {}
                     local existingEnch = {}
-                    for _,v in ipairs(displayBuffer) do
+                    for _,v in ipairs(displaybuffer) do
                         if v[2]==2 then
                             table.insert(enchToAdd,v[1])
                         end
