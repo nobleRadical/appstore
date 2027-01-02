@@ -123,6 +123,25 @@ function filewrite(path, string)
     fileHnd.close()
 end
 
+function configread()
+    local fname = arg[0]
+    if string.sub(fname,-4)==".lua" then
+        fname = string.sub(fname,1,-5)
+    end
+    local cname = fname..".config"
+    return table.unpack(textutils.unserialise(fileread(cname)))
+end
+
+function configwrite(...)
+    local fname = arg[0]
+    if string.sub(fname,-4)==".lua" then
+        fname = string.sub(fname,1,-5)
+    end
+    local cname = fname..".config"
+    local t = textutils.serialize{...}
+    filewrite(cname, t)
+end
+
 --prints a small message and waits for keypress before continuing
 function pause(message) -- defaults to [press any key]
     local tX,tY = term.getCursorPos()
@@ -183,4 +202,4 @@ function between(low, mid, high)
     return low <= mid and mid <= high
 end
 
-return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fchoice=fchoice, fileread = fileread, filewrite = filewrite, pause = pause, is_in=is_in, mouse_fchoice=mouse_fchoice, between=between}
+return {colorPrint = colorPrint, colorWrite = colorWrite, choice = choice, fchoice=fchoice, fileread = fileread, filewrite = filewrite, configread=configread, configwrite=configwrite, pause = pause, is_in=is_in, mouse_fchoice=mouse_fchoice, between=between}
