@@ -1,4 +1,4 @@
---book-order v0.95
+--book-order v0.96
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -169,6 +169,7 @@ function order()
                 if #temp==1 then
                     table.insert(readbuffer,temp)
                 end
+                pageNum = 1
             end
         else
             if y==1 then
