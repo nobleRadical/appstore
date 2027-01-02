@@ -138,11 +138,9 @@ function pick()
     while true do
         local displaybuffer = {}
     ::filter::
+        local searchtext = table.concat(readbuffer,"")
         for i,v in ipairs(linebuffer) do
-            if string.find( 
-                string.lower(v[1]), 
-                string.lower( table.concat(readbuffer,"") )
-            ) then
+            if string.sub(string.lower(v[1]), 1, #searchtext)==searchtext then
                 table.insert(displaybuffer, v)
             end
         end
@@ -156,10 +154,10 @@ function pick()
         term.clear()
         term.setCursorPos(1,1)
         --header
-        if not next(readbuffer) then
+        if searchtext=="" then
             write("Type to search")
         else
-            write(table.concat(readbuffer,""))
+            write(searchtext)
         end
         --body
         term.setCursorPos(1,2)
