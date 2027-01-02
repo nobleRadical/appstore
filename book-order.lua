@@ -124,6 +124,7 @@ function order()
         --header
         local oldBg = term.getBackgroundColor()
         term.setBackgroundColor(colors.gray)
+        term.clearLine()
         if searchtext=="" then
             ks.colorWrite("Order Up!", colors.white)
         else
