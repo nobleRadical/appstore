@@ -191,6 +191,8 @@ function order()
                     for i,v in pairs(linebuffer) do
                         v[2]=0
                     end
+                    pageNum = 1
+                    readbuffer = {}
                 elseif ks.between(5,x,11) then
             ::checkadd::
                     local numBooks, garbage = checkInv(input)
@@ -219,6 +221,8 @@ function order()
                     for i,v in pairs(linebuffer) do
                         v[2]=0
                     end
+                    pageNum = 1
+                    readbuffer = {}
                 end
             end
         end
@@ -246,7 +250,7 @@ function add(ench)
         end
         
         ks.colorWrite(" (collect items)", colors.lightGray)
-        while peripheral.call(connections.ench[v[1]], "pushItems", connections.input_name, 1)==0 do
+        while peripheral.call(connections.ench[v[1]], "pushItems", connections.input_name, next(peripheral.call(connections.ench[v[1]],"list") or {}) or 1)==0 do
             sleep(1)
         end
         print("")
