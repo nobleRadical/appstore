@@ -1,4 +1,4 @@
---book-order v0.5
+--book-order v0.8
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -121,11 +121,14 @@ function order()
         term.clear()
         term.setCursorPos(1,1)
         --header
+        local oldBg = term.getBackgroundColor()
+        term.setBackgroundColor(colors.gray)
         if searchtext=="" then
-            write("Order Up!")
+            ks.colorWrite("Order Up!", colors.white)
         else
-            write(searchtext)
+            ks.colorWrite(searchtext, colors.white)
         end
+        term.setBackgroundColor(oldBg)
         --body
         term.setCursorPos(1,2)
         local start = perPage*(pageNum-1) + 1
