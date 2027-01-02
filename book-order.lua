@@ -1,4 +1,4 @@
---book-order v0.91
+--book-order v0.92
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -171,7 +171,8 @@ function order()
                 end
             end
         else
-            if y < ySize then
+            if y==1 then
+            elseif y < ySize then
                 local i = y+start-2
                 if x < xSize-2 then
                     displaybuffer[i][2] = displaybuffer[i][2] + 1
