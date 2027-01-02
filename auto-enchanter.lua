@@ -60,6 +60,10 @@ ench = {
 len_ench = 0
 for _,_ in pairs(ench) do len_ench = len_ench + 1 end
 
+if not peripheral.hasType(item_depot_name, "inventory") then
+    printError("That's not a depot, stupid.")
+    return
+end
 item_depot = peripheral.wrap(item_depot_name)
 
 function convMonitor()
