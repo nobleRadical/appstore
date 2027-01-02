@@ -122,11 +122,11 @@ function pick()
     ::setup::
     local pageNum = 1
     local readbuffer = {}
+    local _, ySize = term.getSize()
     
     while true do
     ::paginate::
         local total = len_ench
-        local _, ySize = term.getSize()
         local perPage = ySize - 2
         local pages = math.ceil(total/perPage)
     
@@ -187,12 +187,15 @@ function pick()
             end
         else
             write(x..","..y)
-            sleep(1)
+            
             if y < ySize then
+                write(" line")
                 local i = y+start
                 if displayBuffer[i][2]==0 then
                     displayBuffer[i][2]=2
+                    write(" up")
                 elseif displayBuffer[i][2]==2 then
+                    write(" down")
                     displayBuffer[i][2]=0
                 end
             else
@@ -218,6 +221,7 @@ function pick()
                     return
                 end
             end
+            sleep(1)
         end
     end
 end
