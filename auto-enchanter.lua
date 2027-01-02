@@ -60,6 +60,10 @@ ench = {
 len_ench = 0
 for _,_ in pairs(ench) do len_ench = len_ench + 1 end
 
+if not peripheral.hasType(item_depot_name, "inventory") then
+    printError("That's not a depot, stupid.")
+    return
+end
 item_depot = peripheral.wrap(item_depot_name)
 
 function convMonitor()
@@ -119,7 +123,7 @@ function pick()
     ::paginate::
     local total = len_ench
     local _, perPage = term.getSize()
-    perPage = perPage-2
+    perPage = perPage-1
     local pages = math.ceil(total/perPage)
     local pageNum = 1
 
@@ -141,7 +145,7 @@ function pick()
         term.setCursorPos(1,1)
         --header
         if not next(readbuffer) then
-            ks.colorWrite("Type to search", colors.lightGray)
+            write("Type to search")
         else
             write(table.concat(readbuffer,""))
         end
@@ -185,7 +189,7 @@ function pick()
             end
         else
             if y < perPage+1 then
-                local i = y+start-1
+                local i = y+start-2
                 if displayBuffer[i][2]==0 then
                     displayBuffer[i][2]=2
                 elseif displayBuffer[i][2]==2 then
