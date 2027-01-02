@@ -5,7 +5,8 @@ assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore
 appstore kasutils to install.]])
 ks = require "apis.kasutils"
 
-item_depot_name = ""
+print("input depot peripheral name:")
+item_depot_name = input()
 ench = {
     ["Curse of Binding"]="",
     ["Curse of Vanishing"]="",
@@ -255,5 +256,7 @@ function add(existingEnch, enchToAdd)
     print"Done!"
     sleep(0.5)
 end
+
+
 if arg[1]=="monitor" then convMonitor() end
 CLI()
