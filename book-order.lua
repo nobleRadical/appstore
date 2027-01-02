@@ -101,8 +101,8 @@ function order()
     end
 
     while true do
+        ::filter::
         local displaybuffer = {}
-    ::filter::
         local searchtext = table.concat(readbuffer,"")
         local totalBooks = 0
         for i,v in ipairs(linebuffer) do
@@ -159,31 +159,6 @@ function order()
                 pageNum = math.max(pageNum-1,1)
             elseif k==keys.right then
                 pageNum = math.min(pageNum+1,pages)
-            elseif ks.is_in(k,{keys.enter, keys.numPadEnter}) then
-                local numBooks, garbage = checkInv(input)
-                if numBooks<totalBooks then
-                    term.setCursorPos(20,ySize)
-                    ks.colorWrite(totalBooks.." books needed.", colors.red)
-                    goto react
-                end
-                if garbage then
-                    term.setCursorPos(20,ySize)
-                    ks.colorWrite("garbage in input", colors.red)
-                    goto react
-                end
-                
-                local enchList = {}
-                for _,v in ipairs(linebuffer) do
-                    for i=1,v[2],1 do
-                        table.insert(enchList, v[1])
-                    end
-                end
-                add(enchList)
-            else
-                local temp = keys.getName(k)
-                if #temp==1 then
-                    table.insert(readbuffer,temp)
-                end
             end
         else
             if y < ySize then
@@ -210,12 +185,14 @@ function order()
                         term.setCursorPos(xSize-#message,ySize)
                         ks.colorWrite(message, colors.red)
                         sleep(1)
+                        goto filter
                     end
                     if garbage then
                         local message = "garbage in input"
                         term.setCursorPos(xSize-#message,ySize)
                         ks.colorWrite(message, colors.red)
                         sleep(1)
+                        goto filter
                     end
                     
                     local enchList = {}
