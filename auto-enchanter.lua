@@ -1,4 +1,4 @@
---auto-enchanter v0.9
+--auto-tool-enchanter v0.9
 --by nobleRadical
 
 assert(fs.exists("apis/kasutils.lua"), [[Requires kasutils. If you have appstore, use
@@ -53,7 +53,8 @@ ench = {
     ["Hell Strider II"]="",
     ["Potato Recovery III"]="",
     ["Backstabbing III"]="",
-    ["Barbed"]="",
+    ["Barbed II"]="",
+    ["Execution III"]="",
 }
 len_ench = 0
 for _,_ in pairs(ench) do len_ench = len_ench + 1 end
@@ -113,25 +114,39 @@ function CLI()
 end
 
 function pick()
+
     ::paginate::
     local total = len_ench
     local _, perPage = term.getSize()
-    perPage = perPage-1
+    perPage = perPage-2
     local pages = math.ceil(total/perPage)
     local pageNum = 1
 
+    ::displaybuffer::
     local displayBuffer = {}
     local index = 1
     for i,v in pairs(ench_on_item) do
         displayBuffer[index] = {i, (ench_on_item[i] and 1 or 0)}
         index = index + 1
     end
+
+    ::readbuffer::
+    local readbuffer = {}
+
+
     while true do
-    ::drawloop:: --(pageNum, displayBuffer)
+    ::draw:: --(pageNum, displayBuffer)
         term.clear()
         term.setCursorPos(1,1)
-        local start = perPage*pageNum - perPage + 1
+        --header
+        if not next(readbuffer) then
+            ks.colorWrite("Type to search", colors.lightGray)
+        else
+            write(table.concat(readbuffer,""))
+        end
         --body
+        term.setCursorPos(1,2)
+        local start = perPage*pageNum - perPage + 1
         for i=start,start+perPage-1,1 do
             if not displayBuffer[i] then break end
             if displayBuffer[i][2]==0 then
@@ -154,38 +169,49 @@ function pick()
         term.setCursorPos(1,perPage+1)
         ks.colorWrite("[<-] [->] [ADD] [BACK]", colors.yellow)
         ::react::
-        local e,x,y
+        local e,k,x,y
         repeat
-            e,_,x,y = os.pullEvent()
-        until ks.is_in(e, {"mouse_click","monitor_touch"})
-        if y < perPage+1 then
-            local i = y+start-1
-            if displayBuffer[i][2]==0 then
-                displayBuffer[i][2]=2
-            elseif displayBuffer[i][2]==2 then
-                displayBuffer[i][2]=0
+            e,k,x,y = os.pullEvent()
+        until ks.is_in(e, {"key","mouse_click","monitor_touch"})
+        if e=="key" then
+            if k==keys.backspace then
+                table.remove(readbuffer)
+            else
+                local temp = keys.getName(k)
+                if #temp==1 then
+                    table.insert(readbuffer,temp)
+                end
             end
         else
-            if ks.between(1,x,4) then
-                pageNum = math.max(pageNum-1,1)
-            elseif ks.between(6,x,9) then
-                pageNum = math.min(pageNum+1,pages)
-            elseif ks.between(11,x,15) then
-        ::add::
-                local enchToAdd = {}
-                local existingEnch = {}
-                for _,v in ipairs(displayBuffer) do
-                    if v[2]==2 then
-                        table.insert(enchToAdd,v[1])
-                    end
-                    if v[2]==1 then
-                        table.insert(existingEnch,v[1])
-                    end
+            if y < perPage+1 then
+                local i = y+start-1
+                if displayBuffer[i][2]==0 then
+                    displayBuffer[i][2]=2
+                elseif displayBuffer[i][2]==2 then
+                    displayBuffer[i][2]=0
                 end
-                add(existingEnch, enchToAdd)
-                return
-            elseif ks.between(17,x,22) then
-                return
+            else
+                if ks.between(1,x,4) then
+                    pageNum = math.max(pageNum-1,1)
+                elseif ks.between(6,x,9) then
+                    pageNum = math.min(pageNum+1,pages)
+                elseif ks.between(11,x,15) then
+            ::add::
+                    local enchToAdd = {}
+                    local existingEnch = {}
+                    for _,v in ipairs(displayBuffer) do
+                        if v[2]==2 then
+                            table.insert(enchToAdd,v[1])
+                        end
+                        if v[2]==1 then
+                            table.insert(existingEnch,v[1])
+                        end
+                    end
+                    add(existingEnch, enchToAdd)
+                    return
+                elseif ks.between(17,x,22) then
+                    return
+                end
             end
         end
     end
